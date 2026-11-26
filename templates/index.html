@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>С Днём Рождения, Мама!</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+	</head>
+	<body>
+		<canvas id="fireworks-canvas"></canvas>
+
+		<div id="welcome-overlay">
+			<h1>Привет, мама! ✨</h1>
+			<p>У нас для тебя есть маленький сюрприз...</p>
+			<button id="start-btn">Открыть открытку 🎁</button>
+		</div>
+
+		<audio id="bg-music" loop="">
+			<source src="/static/music.mp3" type="audio/mpeg" />
+		</audio>
+
+		<button id="music-toggle" class="music-btn" title="Включить/выключить музыку">🔇</button>
+
+		<div class="bg-moscow"></div>
+		<div id="hearts-container"></div>
+		<div id="orbs-container"></div>
+
+		<div class="card-container glass-effect">
+			<h1>Для начала, несколько вопросов для тебя...</h1>
+
+			<div id="quiz-section">
+				<p id="question-text" class="question"></p>
+				<div id="options-container"></div>
+				<p id="quiz-feedback"></p>
+			</div>
+
+			<div id="scratch-section" class="hidden">
+				<h2>Ты ответила на все вопросы! </h2>
+				<p>А теперь сотри верхний слой...</p>
+				<div class="scratch-card">
+					<div class="secret-message">
+						<h2>С Днём Рождения!</h2>
+						<p id="final-text">Мама, ты — самое дорогое, что у нас есть. Спасибо тебе за твою любовь к нам, заботу и бесконечное тепло. Будь счастлива, здорова и сияй ярче звезд над Дубаем!</p>
+					</div>
+					<div class="frost-layer" id="frost-layer">
+						<div id="frost-text" class="frost-text"> Сотри этот слой</div>
+						<canvas id="scratch-canvas"></canvas>
+					</div>
+				</div>
+
+				<a href="/secret" id="next-page-btn" class="hidden">
+					У нас есть для тебя еще один подарок... ✨
+				</a>
+			</div>
+		</div>
+
+		<script src="{{ url_for('static', filename='script.js') }}"></script>
+	</body>
+</html>

@@ -1,0 +1,427 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+.bg-moscow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/static/moscow.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    filter: brightness(0.6) contrast(1.2);
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.card-container {
+    padding: 30px 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    animation: cardPulse 3s infinite ease-in-out;
+    transition: height 0.3s ease, transform 0.3s ease; 
+}
+
+@keyframes cardPulse {
+    0% { transform: scale(1); box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 15px rgba(255, 255, 255, 0.1); }
+    50% { transform: scale(1.03); box-shadow: 0 20px 45px rgba(0,0,0,0.6), 0 0 40px rgba(255, 255, 255, 0.3); }
+    100% { transform: scale(1); box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 15px rgba(255, 255, 255, 0.1); }
+}
+
+h1, h2 {
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+#quiz-section {
+    min-height: 320px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.question {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    min-height: 50px; 
+    opacity: 0; 
+    animation: fadeIn 0.5s ease forwards;
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 150px; 
+}
+
+.answer-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    width: 100%;
+    transition: background 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideUpFade 0.4s ease forwards;
+}
+
+.answer-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.02) !important;
+}
+
+@keyframes slideUpFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#quiz-feedback {
+    font-weight: bold;
+    color: #ffb3c6;
+    min-height: 48px; 
+    margin-top: 15px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* ИСПРАВЛЕНО: !important гарантирует скрытие блока, несмотря на display: flex */
+.hidden {
+    display: none !important;
+}
+
+#scratch-section {
+    margin-top: 30px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.scratch-card {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.secret-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+.secret-message h2 {
+    color: #d63384;
+    text-shadow: none;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#final-text {
+    line-height: 1.4;
+}
+
+.frost-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(224, 247, 250, 0.35);
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    cursor: crosshair;
+    z-index: 5;
+}
+
+/* НОВЫЙ БЛОК: Надпись поверх инея */
+.frost-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: #00838f;
+    pointer-events: none; /* Клики проходят сквозь текст */
+    transition: opacity 0.3s ease;
+    z-index: 6;
+}
+
+#scratch-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.shooting-star {
+    position: absolute;
+    height: 3px;
+    background: linear-gradient(90deg, #ffffff 0%, #ff8c00 40%, rgba(255, 69, 0, 0) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff, 0 0 20px #ff8c00, 0 0 30px #ff4500;
+    z-index: -1; 
+    transform-origin: left center; 
+    animation: shoot linear forwards;
+}
+
+@keyframes shoot {
+    0% { transform: translate(0, 0) rotate(-45deg); opacity: 0; width: 0px; }
+    10% { opacity: 1; width: 250px; }
+    100% { transform: translate(-800px, 800px) rotate(-45deg); opacity: 0; width: 250px; }
+}
+
+#orbs-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 15px #00ffff, 0 0 30px #00bfff;
+    animation: floatOrb linear forwards;
+}
+
+@keyframes floatOrb {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+#hearts-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 24px;
+    animation: flyUp 1.5s ease-out forwards;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-80vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.music-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.music-btn.playing {
+    animation: pulse-music 2s infinite;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulse-music {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 17, 40, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#welcome-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#welcome-overlay h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #ffb3c6;
+}
+
+#welcome-overlay p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+#start-btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f8a5c2, #d63384);
+    border: none;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.6);
+}
+
+@media (max-width: 600px) {
+    body {
+        overflow-y: auto; 
+        overflow-x: hidden;
+        padding: 15px 0;
+    }
+    .card-container {
+        padding: 20px 15px;
+        width: 92%;
+    }
+    #welcome-overlay h1 {
+        font-size: 1.8em;
+    }
+    .scratch-card {
+        height: 250px; 
+    }
+    .music-btn {
+        bottom: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Кнопка перехода на секретную страницу */
+#next-page-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 2s; /* Появится с задержкой после салюта */
+}
+
+#next-page-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
